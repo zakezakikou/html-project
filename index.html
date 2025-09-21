@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Site de démo — Navbar & Sections</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#7ee787;
+      --muted:#9aa6b2;
+      --glass: rgba(255,255,255,0.03);
+      --maxw:1100px;
+      --radius:12px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#071023 0%, #05111b 100%);
+      color:#e6eef6;
+      line-height:1.5;
+    }
+
+    /* NAV */
+    .nav {
+      position:sticky;
+      top:0;
+      z-index:40;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(3,7,15,0.6), rgba(3,7,15,0.35));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .nav .container{
+      max-width:var(--maxw);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 16px;
+      gap:12px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+      letter-spacing:0.4px;
+    }
+    .brand .dot{
+      width:10px;height:10px;border-radius:50%;
+      background:var(--accent);
+      box-shadow:0 0 12px rgba(126,231,135,0.18);
+    }
+    .menu {
+      display:flex;
+      gap:18px;
+      align-items:center;
+      list-style:none;
+      margin:0;padding:0;
+    }
+    .menu a{
+      color:var(--muted);
+      text-decoration:none;
+      padding:8px 10px;
+      border-radius:8px;
+    }
+    .menu a:hover, .menu a.active { color:var(--accent); background:var(--glass); }
+
+    /* layout */
+    .hero{
+      max-width:var(--maxw);
+      margin:32px auto;
+      padding:28px;
+      display:flex;
+      gap:20px;
+      align-items:center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .hero h1{ margin:0 0 6px; font-size:22px; }
+    .hero p{ margin:0;color:var(--muted) }
+
+    main { max-width:var(--maxw); margin:24px auto; padding: 0 16px 80px; }
+
+    section.card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:18px;
+      margin-bottom:20px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    section.card h2{ margin:0 0 10px; font-size:18px; }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:16px;
+    }
+    .field{ display:flex; flex-direction:column; gap:6px; }
+    label{ font-size:13px; color:var(--muted) }
+    input[type="text"], input[type="email"], textarea{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.04);
+      color:inherit;
+      padding:8px 10px;
+      border-radius:8px;
+    }
+    textarea{ min-height:100px; resize:vertical; }
+
+    .btn {
+      display:inline-block;
+      background:var(--accent);
+      color:#021012;
+      padding:8px 14px;
+      border-radius:10px;
+      border:none;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    footer{
+      margin-top:40px;
+      padding:20px 16px;
+      color:var(--muted);
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,0.02);
+    }
+
+    /* responsive */
+    @media (max-width:820px){
+      .grid{ grid-template-columns:1fr; }
+      .hero{ flex-direction:column; align-items:flex-start }
+      .menu{ display:none; } /* pour simplicité : cacher le menu */
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="brand" aria-hidden="true">
+        <span class="dot"></span>
+        <span>MonSite</span>
+      </div>
+
+      <ul class="menu" id="menu">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div>
+      <h1>Bienvenue — Exercice Navbar & Sections</h1>
+      <p>Exemple simple avec formulaires et footer. Personnalise le contenu comme tu veux !</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- ABOUT -->
+    <section id="about" class="card" aria-labelledby="about-title">
+      <h2 id="about-title">À propos</h2>
+      <div class="grid">
+        <div>
+          <p>Présente-toi ici : qui tu es, ce que tu fais, tes compétences.</p>
+        </div>
+        <div>
+          <!-- Formulaire "About" (exercice) -->
+          <form id="aboutForm" onsubmit="return false;">
+            <div class="field">
+              <label for="bio">Brève bio</label>
+              <textarea id="bio" name="bio" placeholder="Écris une courte bio..."></textarea>
+            </div>
+            <div style="margin-top:10px">
+              <button class="btn" onclick="submitAbout()">Enregistrer</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="card" aria-labelledby="work-title">
+      <h2 id="work-title">Work</h2>
+      <div class="grid">
+        <div>
+          <p>Liste rapide de projets.</p>
+          <ul>
+            <li>Projet A — site e-commerce</li>
+            <li>Projet B — application mobile</li>
+          </ul>
+        </div>
+
+        <div>
+          <!-- Formulaire "Work" -->
+          <form id="workForm" onsubmit="return false;">
+            <div class="field">
+              <label for="project">Nom du projet</label>
+              <input id="project" name="project" type="text" placeholder="Ex: Portfolio" />
+            </div>
+            <div class="field">
+              <label for="projectDesc">Description</label>
+              <textarea id="projectDesc" name="projectDesc" placeholder="Courte description..."></textarea>
+            </div>
+            <div style="margin-top:10px">
+              <button class="btn" onclick="submitWork()">Ajouter projet</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME -->
+    <section id="resume" class="card" aria-labelledby="resume-title">
+      <h2 id="resume-title">Resume</h2>
+      <div class="grid">
+        <div>
+          <p>Expériences, formation et compétences.</p>
+          <ul>
+            <li>Licence en Informatique — 2022</li>
+            <li>Développeur Front-end — Stage</li>
+          </ul>
+        </div>
+
+        <div>
+          <!-- Formulaire "Resume" (upload simulé) -->
+          <form id="resumeForm" onsubmit="return false;">
+            <div class="field">
+              <label for="resumeName">Nom pour le CV</label>
+              <input id="resumeName" name="resumeName" type="text" placeholder="Ex: Mon CV" />
+            </div>
+            <div class="field">
+              <label for="resumeFile">Fichier CV (simulate)</label>
+              <input id="resumeFile" name="resumeFile" type="text" placeholder="URL ou nom du fichier" />
+            </div>
+            <div style="margin-top:10px">
+              <button class="btn" onclick="submitResume()">Enregistrer CV</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="card" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+
+      <form id="contactForm" class="card" onsubmit="return false;" style="padding:12px;">
+        <div class="grid">
+          <div class="field">
+            <label for="name">Nom</label>
+            <input id="name" name="name" type="text" required placeholder="Ton nom" />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="exemple@mail.com" />
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:12px;">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required placeholder="Ton message..."></textarea>
+        </div>
+
+        <div style="margin-top:12px;">
+          <button class="btn" onclick="submitContact()">Envoyer</button>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      <p>© <span id="year"></span> — MonSite. Créé avec ♥ — <small>Exemple pédagogique</small></p>
+    </footer>
+  </main>
+
+  <script>
+    // scroll doux + highlight simple du menu
+    document.querySelectorAll('.menu a').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        e.preventDefault();
+        document.querySelectorAll('.menu a').forEach(x=>x.classList.remove('active'));
+        a.classList.add('active');
+        const id = a.getAttribute('href');
+        document.querySelector(id).scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    // afficher l'année dans footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Fonctions de "soumission" (simples, côté client)
+    function submitAbout(){
+      const bio = document.getElementById('bio').value.trim();
+      if(!bio) return alert('Ajoute une bio avant de sauvegarder.');
+      console.log('About saved:', bio);
+      alert('Bio enregistrée (console).');
+    }
+
+    function submitWork(){
+      const name = document.getElementById('project').value.trim();
+      const desc = document.getElementById('projectDesc').value.trim();
+      if(!name || !desc) return alert('Remplis le nom et la description.');
+      console.log('Project added:', { name, desc });
+      alert('Projet ajouté (console).');
+    }
+
+    function submitResume(){
+      const name = document.getElementById('resumeName').value.trim();
+      const file = document.getElementById('resumeFile').value.trim();
+      if(!name || !file) return alert('Remplis les champs du CV.');
+      console.log('Resume saved:', { name, file });
+      alert('CV enregistré (console).');
+    }
+
+    function submitContact(){
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message) return alert('Remplis tous les champs du contact.');
+      console.log('Contact form:', { name, email, message });
+      alert('Message envoyé (console).');
+      // reset simple:
+      document.getElementById('contactForm').reset();
+    }
+  </script>
+</body>
+</html>
